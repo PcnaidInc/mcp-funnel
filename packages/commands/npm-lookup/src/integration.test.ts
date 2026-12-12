@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeAll, beforeEach } from 'vitest';
+import { textOf } from './__tests__/text-of.js';
 import { NPMClient, PackageNotFoundError } from './npm-client.js';
 import { NPMCommand } from './command.js';
 
@@ -254,7 +255,7 @@ describe.skipIf(!runIntegrationTests)('NPM Registry Integration Tests', () => {
         expect(result.content).toHaveLength(2);
         expect(result.content[0].type).toBe('text');
 
-        const content = result.content[0].text;
+        const content = textOf(result.content[0]);
         expect(content).toContain('"name": "lodash"');
         expect(content).toContain('"version"');
         expect(content).toContain('"description"');
@@ -275,7 +276,7 @@ describe.skipIf(!runIntegrationTests)('NPM Registry Integration Tests', () => {
         expect(result.content).toHaveLength(1);
         expect(result.content[0].type).toBe('text');
 
-        const content = result.content[0].text;
+        const content = textOf(result.content[0]);
         expect(content).toContain('"results"');
         expect(content).toContain('"total"');
 
@@ -299,8 +300,8 @@ describe.skipIf(!runIntegrationTests)('NPM Registry Integration Tests', () => {
         expect(result.isError).toBe(true);
         expect(result.content).toHaveLength(1);
         expect(result.content[0].type).toBe('text');
-        expect(result.content[0].text).toContain('not found');
-        expect(result.content[0].text).toContain(nonExistentPackage);
+        expect(textOf(result.content[0])).toContain('not found');
+        expect(textOf(result.content[0])).toContain(nonExistentPackage);
       }, 10000);
 
       it('should maintain consistency between direct client and MCP execution', async () => {
@@ -316,7 +317,7 @@ describe.skipIf(!runIntegrationTests)('NPM Registry Integration Tests', () => {
         });
 
         expect(mcpResult.isError).toBeUndefined();
-        const parsedMcpResult = JSON.parse(mcpResult.content[0].text as string);
+        const parsedMcpResult = JSON.parse(textOf(mcpResult.content[0]));
 
         // Results should be identical
         expect(parsedMcpResult).toEqual(directResult);
@@ -333,7 +334,7 @@ describe.skipIf(!runIntegrationTests)('NPM Registry Integration Tests', () => {
         });
 
         expect(result.isError).toBeUndefined();
-        expect(result.content[0].text).toContain('"name": "moment"');
+        expect(textOf(result.content[0])).toContain('"name": "moment"');
       }, 10000);
     });
   });

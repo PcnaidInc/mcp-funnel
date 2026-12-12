@@ -49,7 +49,9 @@ describe('MCP output compact option', () => {
       cache: true,
     });
     expect(res.content).toBeDefined();
-    const txt = res.content![0].text as string;
+    const first = res.content![0];
+    if (first.type !== 'text') throw new Error(`expected a text content item, got ${first.type}`);
+    const txt = first.text;
     const payload = JSON.parse(txt);
     expect(payload.fileResults).toBeDefined();
     expect(Object.keys(payload.fileResults).length).toBe(0);
@@ -69,7 +71,9 @@ describe('MCP output compact option', () => {
       compact: false,
     });
     expect(res.content).toBeDefined();
-    const txt = res.content![0].text as string;
+    const first = res.content![0];
+    if (first.type !== 'text') throw new Error(`expected a text content item, got ${first.type}`);
+    const txt = first.text;
     const payload = JSON.parse(txt);
     expect(payload.fileResults).toBeDefined();
     expect(Object.keys(payload.fileResults)).toContain(file);
